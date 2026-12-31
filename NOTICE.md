@@ -1,0 +1,5 @@
+# Provenance and redistribution
+
+The interval device code under `vendor/law/` and the box helpers in `vendor/boxes.hpp` derive from the MIT-licensed device implementation in *sram-read-restore-cycle*. The notices are retained in [vendor/law/LICENSE](vendor/law/LICENSE) and [vendor/LICENSE](vendor/LICENSE). Changes include runtime parameter input, integration with the fixed-temperature enclosure calculation and removal of unused imports. The numerical point evaluator in `point.hpp` follows those equations with a separate derivative implementation. The MIT notices also accompany that adaptation.
+
+The remaining tree code, proofs, audit additions, prose and evidence are project material. No third-party licence is asserted for it by this notice. References in the literature comparison are links. No model card, per-device chart, simulator distribution, compiled library or text of a research paper is bundled. The public electrical data are interval outputs for paired devices after expanding uncertainty, plus timing and numerical test results.

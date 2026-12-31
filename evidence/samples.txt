@@ -1,0 +1,81 @@
+pilot.csv
+64 cases, 128 runs, 0 paired second edges, bad rows 0
+first edge sign 1 cases 32
+min early 136.888271946 (mode 0 seed 1 sign 1 cycle 0)
+max late 199.466153087 (mode 0 seed 0 sign 1 cycle 0)
+min path 136.888271946 (mode 0 seed 1 sign 1 cycle 0)
+max path 199.466153087 (mode 0 seed 0 sign 1 cycle 0)
+first edge sign -1 cases 32
+min early 137.765430143 (mode 0 seed 1 sign -1 cycle 0)
+max late 201.612507581 (mode 0 seed 0 sign -1 cycle 0)
+min path 137.765430143 (mode 0 seed 1 sign -1 cycle 0)
+max path 201.612507581 (mode 0 seed 0 sign -1 cycle 0)
+both edges 0.25 ps
+min guard 5.000000000 (mode 0 seed 1 sign 1 cycle 0)
+min logic 977.639569871 (mode 0 seed 0 sign 1 cycle 0)
+min resetLo 977.842286811 (mode 0 seed 0 sign 1 cycle 0)
+max resetHi 1018.082105720 (mode 0 seed 1 sign 1 cycle 0)
+min lo -50.060976617 (mode 0 seed 2 sign 1 cycle 0)
+max hi 1021.929402590 (mode 0 seed 3 sign 1 cycle 0)
+min band 25.113249567 (mode 0 seed 32 sign 1 cycle 0)
+max back 3.121138719 (mode 0 seed 17 sign -1 cycle 0)
+mixed sibling rows 0 with retreat 64
+max abs change early 0.015523107
+max abs change late 0.015523107
+max abs change path 0.015523107
+max abs change resetLo 0.020021091
+max abs change resetHi 0.014487970
+search.csv
+384 cases, 768 runs, 42 paired second edges, bad rows 0
+first edge sign 1 cases 192
+min early 137.739416366 (mode 2 seed 7 sign 1 cycle 0)
+max late 200.385168702 (mode 5 seed 76 sign 1 cycle 0)
+min path 137.739416366 (mode 2 seed 7 sign 1 cycle 0)
+max path 200.385168702 (mode 5 seed 76 sign 1 cycle 0)
+first edge sign -1 cases 192
+min early 138.638473868 (mode 2 seed 4 sign -1 cycle 0)
+max late 202.223295468 (mode 5 seed 33 sign -1 cycle 0)
+min path 138.759596281 (mode 2 seed 12 sign -1 cycle 0)
+max path 202.223295468 (mode 5 seed 33 sign -1 cycle 0)
+both edges 0.25 ps
+min guard 5.000000000 (mode 5 seed 0 sign 1 cycle 0)
+min logic 976.433177168 (mode 2 seed 2 sign 1 cycle 0)
+min resetLo 976.469952248 (mode 5 seed 80 sign -1 cycle 1)
+max resetHi 1019.311881110 (mode 5 seed 10 sign -1 cycle 0)
+min lo -50.563144847 (mode 1 seed 1 sign 1 cycle 0)
+max hi 1023.342252140 (mode 4 seed 10 sign -1 cycle 1)
+min band 25.015381493 (mode 5 seed 41 sign 1 cycle 0)
+max back 3.563742292 (mode 4 seed 4 sign -1 cycle 0)
+mixed sibling rows 426 with retreat 426
+max abs change early 0.017109747
+max abs change late 0.016045907
+max abs change path 0.015439678
+max abs change resetLo 0.002633511
+max abs change resetHi 0.007944850
+combined
+448 cases, 896 runs, 42 paired second edges, bad rows 0
+first edge sign 1 cases 224
+min early 136.888271946 (mode 0 seed 1 sign 1 cycle 0)
+max late 200.385168702 (mode 5 seed 76 sign 1 cycle 0)
+min path 136.888271946 (mode 0 seed 1 sign 1 cycle 0)
+max path 200.385168702 (mode 5 seed 76 sign 1 cycle 0)
+first edge sign -1 cases 224
+min early 137.765430143 (mode 0 seed 1 sign -1 cycle 0)
+max late 202.223295468 (mode 5 seed 33 sign -1 cycle 0)
+min path 137.765430143 (mode 0 seed 1 sign -1 cycle 0)
+max path 202.223295468 (mode 5 seed 33 sign -1 cycle 0)
+both edges 0.25 ps
+min guard 5.000000000 (mode 0 seed 1 sign 1 cycle 0)
+min logic 976.433177168 (mode 2 seed 2 sign 1 cycle 0)
+min resetLo 976.469952248 (mode 5 seed 80 sign -1 cycle 1)
+max resetHi 1019.311881110 (mode 5 seed 10 sign -1 cycle 0)
+min lo -50.563144847 (mode 1 seed 1 sign 1 cycle 0)
+max hi 1023.342252140 (mode 4 seed 10 sign -1 cycle 1)
+min band 25.015381493 (mode 5 seed 41 sign 1 cycle 0)
+max back 3.563742292 (mode 4 seed 4 sign -1 cycle 0)
+mixed sibling rows 426 with retreat 490
+max abs change early 0.017109747
+max abs change late 0.016045907
+max abs change path 0.015523107
+max abs change resetLo 0.020021091
+max abs change resetHi 0.014487970

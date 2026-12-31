@@ -1,0 +1,31 @@
+# Evidence and reproduction
+
+## Electrical and temporal checks
+
+[evidence/inverter.guard](evidence/inverter.guard) contains 260 input rows per orientation. [expand.py](expand.py) connects them by launch direction and depth. [Clock.cpp](Clock.cpp) and [speed.hpp](speed.hpp) perform the integer check. [audit.py](audit.py) implements a second calculation with separate rectangular aggregation, elimination and time propagation in unbounded integers. The two methods share the model, guard reader, port bounds and mathematical proof. Shared mistakes are possible.
+
+The [shared result](evidence/clock.txt) and [level-specific comparison](evidence/separate.txt) have one stage line per direction and level. After the keyword come launch sign, level, local early and late, cumulative local early and late, absolute early and late, deadlines for 800 and 850 mV progress, then the minimum midpoint-band rate. Times are in millionths of a ps and rates in µV/ps. Absolute times and suffix times start at launch. Subtract 12,500,000 ticks from absolute midpoint arrivals for insertion.
+
+A suffix line gives launch sign, time in ps and a common progress box in mV valid from then through the half-cycle. An end line gives sign, level and the individual box from 450 ps when the launch spacing allows it. [RESULTS.md](RESULTS.md) uses integer decimal conversion. [The Lean transcript](evidence/lean.txt) lists each theorem's axioms. The [method](METHOD.md) describes what remains outside the proof assistant.
+
+The optional search starts from per-level guesses, computes a closed set of level-specific guards, pools them by polarity with [pool.cpp](pool.cpp), then widens failing rows until the shared guard closes. Checking an existing witness does not depend on search convergence. SHA256SUMS detects accidental changes relative to this copy. File identity and validity of a mathematical witness are different tests. A wider relation can also be valid.
+
+## Independent attempts to find exceptions
+
+[point.hpp](point.hpp) evaluates the equations in double precision with derivatives of the terminal charges in the two normalized voltages. It uses the same parameter order as the enclosure calculation. [probe.cpp](probe.cpp) compared two currents, four charge derivatives and two charges with point enclosures at 2,000 input pairs per polarity, including 200 per polarity at normalized drain 0 or ±1 nV. [No point fell outside](evidence/probe.txt). The eight column indices 0 through 7 mean Id, Ig, DD, DG, GD, GG, Qd, Qg. This tests the transcription at points.
+
+[stress.cpp](stress.cpp) assembles physical voltage equations with rail derivatives and prescribed input movement. It solves the coupled velocity system by simultaneous Jacobi iteration to an update threshold of 10⁻¹³ V/ps, then integrates by explicit midpoint at 0.5 and 0.25 ps. Rail and current corners occur on the time grid. Threshold times use linear interpolation. The solver uses no proof rates or lag tables. It reads the guard to measure clearance.
+
+The tree is represented exactly for each **chosen assignment** by duplicating identical off-path subtrees. A symmetric pilot takes 10 voltage classes. In the search a marked path has two individually configured side branches at each split from depth 2 or 6, giving 100 or 40 classes. The solver weights identical receiver gates by multiplicity. It checks the expanded counts of nodes and sinks. This reduction restricts the search. The proof permits unrelated choices throughout the tree.
+
+* [Pilot](evidence/pilot.csv) used 64 directed cases at each step size, including opposite offset extremes, high and low loads, both signs of initial error, static supply corners and moving rails.
+* [Search](evidence/search.csv) included 256 cases around the slow pilot direction, 128 per edge. Mode 5 holds the marked path at heavy load with a weak active transistor and strong opponent, perturbs one path supply at full slew and varies injection timing. One side subtree uses light load and opposite offsets. The other uses heavy load. At the finer step all marked delays were about 198.21–200.39 ps rising or 200.12–202.23 ps falling.
+* Modes 1 through 4 add 128 cases with slow, fast, alternating and pulsed choices. Rails can reverse at 2 mV/ps. Current pulses reverse the ±5 µA injection. Across the search, opposite instantaneous speeds on siblings and retreats of individual nodes were observed. In 42 cases the next opposite edge starts at 360 ps, using the actual end state with unchanged shunts and offsets and continuous rails. The second half-cycle lasts 500 ps.
+
+The [summary](evidence/samples.txt) counts 448 initial cases, 896 integrations and 84 additional half-cycles inside those integrations. No sampled breach was found. The largest fine-grid first-edge delays were approximately 200.385 and 202.223 ps. The largest change in a per-case latest delay on halving the step was under 0.017 ps. Such differences are diagnostics. Sampling can miss narrow excursions, untested assignments and behaviors between time points. It cannot prove the universal claim.
+
+## Reading the numerical files
+
+The keys are mode, seed, current launch sign, step size and cycle index. Classes counts the simulated voltage representatives. Early, late and path give insertion times in ps for the earliest leaf, latest leaf and marked path. Bad counts nodes without exactly one sampled side change. Guard is the minimum sampled vertical clearance from the guard edges. Logic is minimum progress from 300 ps and resetLo/resetHi are progress extrema from 360 ps. Lo/hi cover the full half-cycle. All these voltage columns use mV. Band is the minimum sampled step slope intersecting [495,505], in mV/ps. Back is the largest single-step retreat in mV. Mixed and retreat count solver observations of opposite sibling velocities and negative progress velocities. Fail flags a sampled guard, crossing, time, logic or rearm violation. The numerical columns are approximate.
+
+The optional sample regeneration compares byte output in a matching environment. Differences on a different math library or compiler merit inspection and do not by themselves contradict an interval bound. The default command checks the saved summaries only.
