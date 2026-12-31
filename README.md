@@ -1,5 +1,7 @@
 # Timing a 59,048-transistor clock tree
 
+*Written and checked with heavy use of AI systems. An AI reader separate from the author reviewed it and rewrote parts. No human expert or journal has reviewed it.*
+
 In this ten-level inverter-tree model, every one of the 19,683 sinks crosses 500 mV exactly once per alternating clock edge, at most **275.648 ps** after the input crosses 500 mV. Every node reaches its new logic region by **300 ps from ramp start** and is ready for the next launch by **360 ps**.
 
 | Input edge | Insertion range (ps) | All-sink skew at most (ps) | Sibling skew at most (ps) |
